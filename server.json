@@ -5,6 +5,10 @@
   "description": "Instrumental songs with five stems, from words, chords, a picture or a track. Scores videos too.",
   "version": "0.2.1",
   "websiteUrl": "https://gen.daydream.live/docs#mcp",
+  "repository": {
+    "url": "https://github.com/daydreamlive/daydream-mcp",
+    "source": "github"
+  },
   "icons": [{ "src": "https://gen.daydream.live/daydream-icon.png", "mimeType": "image/png", "sizes": ["1024x1024"] }],
   "remotes": [
     {
