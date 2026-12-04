@@ -2,13 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "live.daydream.gen/music",
   "title": "Daydream",
-  "description": "Original instrumental songs from words, each with five stems. Royalty-free, for games and videos.",
-  "version": "0.1.1",
+  "description": "Instrumental songs with five stems, from words, chords, a picture or a track. Scores videos too.",
+  "version": "0.2.1",
   "websiteUrl": "https://gen.daydream.live/docs#mcp",
-  "repository": {
-    "url": "https://github.com/daydreamlive/daydream-mcp",
-    "source": "github"
-  },
   "icons": [{ "src": "https://gen.daydream.live/daydream-icon.png", "mimeType": "image/png", "sizes": ["1024x1024"] }],
   "remotes": [
     {
