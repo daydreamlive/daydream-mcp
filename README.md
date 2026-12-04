@@ -4,10 +4,18 @@
 
 # Daydream MCP server
 
-Describe a song and Daydream makes it: an original instrumental, up to two minutes, in the genre, mood, tempo and key
-you ask for, or a seamless loop for a game level. Every song is made as five stems (drums, bass, guitar, keys, other)
-that add up to the mix exactly, so one part can be made again with the other four unchanged, and undone. Royalty-free,
-for commercial games and videos.
+Music and sound for whatever your agent is making, in the chat:
+
+- **Songs from words:** an original instrumental, up to two minutes, in the genre, mood, tempo and key you ask for, or
+  a loop that repeats without a gap for a game level. Every song is made as five stems (drums, bass, guitar, keys,
+  other) that add up to the mix exactly, so one part can be made again with the other four unchanged, and undone.
+- **Sound effects:** describe a sound with no music in it ("footsteps on gravel") and get one take up to 30 seconds.
+- **A video scored:** give it a video up to a minute long and get music to what happens, sound effects for what is
+  seen, or both, timed to its cuts, with the video back as an MP4.
+- **A plan first:** see what a song will be (the description the model hears, which parts play, length, tempo, key,
+  chords) before anything is made or counted.
+
+Royalty-free for commercial games, videos, streams and apps, on every account.
 
 This is a hosted server. There is nothing to install or run: point your client at the address below and sign in.
 
@@ -63,12 +71,15 @@ A key can do anything on its account. Keep it in your environment, not in a file
 
 | Tool | What it does |
 |---|---|
-| `create_song` | Make a song from words. Optional: `duration` in seconds (10 to 120), `loop`, `bpm`, `key` (like `"F# minor"`), `variations` (two versions count as one song), `seed`. Returns it queued; it takes about a minute |
+| `plan_song` | How a song would be made, without making or counting it: the description the model will hear, which of the five parts play, the length, tempo, key, loop and chord chart. Takes the same fields as `create_song`, plus `chords`, a `picture` and a `reference` track. Returns a `plan_id` (kept an hour) |
+| `create_song` | Make a song from words, or a sound effect from a sound with no music in it. Optional: `duration` in seconds (2 to 120), `loop`, `bpm` (40 to 200), `key` (like `"F# minor"`), `variations` (two versions count as one song), `seed`, `like` (one of your songs, for the next theme in its tempo and key), `image_url` (a picture to make music for), or a `plan_id` from `plan_song`. Returns it queued; it takes about a minute |
+| `score_video` | Make the sound for a video up to a minute long and 200 MB: `music`, `sound_effects` or `both`, timed to what happens on screen. Pass a link (`video_url`) or, in ChatGPT, the attached file. Returns the video with its sound as an MP4, and the audio |
+| `upload_video` | For clients that send a file from your computer: a place to put the video first, then `score_video` with its key |
 | `get_song` | Where a song stands, and once it's done, each version's MP3 and WAV links and its five stems as FLAC |
 | `redo_stem` | Make one stem of a finished song again (new drums, say) with the other four exactly as they are. Counts as one song |
 | `undo_stem` | Put back the part from before the last `redo_stem`. Costs nothing |
 | `list_songs` | Your songs, newest first |
-| `get_songs_left` | Songs made and left this month, and when the count starts again |
+| `get_songs_left` | Songs made and left, and when the free count starts again |
 
 In Claude and ChatGPT the song plays in the chat with its stems. Grok answers with links to the mix and stems. In
 Claude Code, Cursor or VS Code there's no player: the agent downloads the files you ask for into your project.
@@ -78,12 +89,18 @@ Claude Code, Cursor or VS Code there's no player: the agent downloads the files 
 - "Make a 60-second looping theme for the forest level and save the stems in `assets/music/forest`."
 - "A tense boss fight with taiko drums and brass, 150 bpm, in D minor. Two versions."
 - "Soft piano for a podcast intro, 20 seconds." Then: "Make the keys again, warmer."
+- "Score this trailer with music and sound effects: https://example.com/trailer.mp4"
+- "Footsteps on wet stone, then a heavy door closing."
+- "Plan a lo-fi study loop first and show me what it'll play before you make it."
 
 ## Pricing
 
-Every account gets 10 songs a month free. The Songs plan is 500 songs a month for $4. The MCP server, the
-[HTTP API](https://gen.daydream.live/docs) and the [generator](https://gen.daydream.live) share one allowance. See
-[every plan](https://daydream.live/pricing), in US dollars.
+Signed in to Daydream, an account gets 5 free songs its first week, then 2 every week, through the MCP server, the
+[generator](https://gen.daydream.live) and Studio. After that a song is 5 credits ($0.05) from credit packs that start
+at $3 (60 songs) and never expire, with no subscription. A sound effect costs the same as a song. Scoring a video is 30
+credits for music or sound effects, 35 for both, and an account's first video is free. The
+[HTTP API](https://gen.daydream.live/docs) draws on the same credits. See [pricing](https://daydream.live/pricing), in
+US dollars.
 
 An agent with no account can pay per song over HTTP 402 instead: $0.05 a song in USDC, or 10 for $0.50 in USDC or by
 card through Link. See [Music for agents](https://daydream.live/for-agents).
