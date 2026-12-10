@@ -94,6 +94,20 @@ Claude Code, Cursor or VS Code there's no player: the agent downloads the files 
 - "A 20-second trap sting: a heavy door slam at 1.9 seconds, footsteps on gravel from 4 to 9."
 - "Plan a lo-fi study loop first and show me what it'll play before you make it."
 
+### A Remotion video
+
+For a [Remotion](https://www.remotion.dev) project, add the
+[daydream-remotion](https://github.com/daydreamlive/daydream-remotion) skill to Claude Code. It reads the
+composition's cuts, sends one cue sheet through this server's `create_song` with a sound on each cut, and lays the
+WAV under the composition from frame 0. Each sound lands within a millisecond of its frame.
+
+```
+/plugin marketplace add daydreamlive/daydream-remotion
+/plugin install daydream-remotion@daydream
+```
+
+Then: "add a soundtrack to the Launch composition, warm synth pop, a whoosh on each transition".
+
 ## Pricing
 
 Signed in to Daydream, an account gets 5 free songs its first week, then 2 every week, through the MCP server, the
