@@ -3,7 +3,7 @@
   "name": "live.daydream.gen/music",
   "title": "Daydream",
   "description": "Instrumental songs with five stems, from words, chords, a picture or a track. Scores videos too.",
-  "version": "0.2.2",
+  "version": "0.2.4",
   "websiteUrl": "https://gen.daydream.live/docs#mcp",
   "repository": {
     "url": "https://github.com/daydreamlive/daydream-mcp",

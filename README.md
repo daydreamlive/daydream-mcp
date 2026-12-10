@@ -72,7 +72,7 @@ A key can do anything on its account. Keep it in your environment, not in a file
 | Tool | What it does |
 |---|---|
 | `plan_song` | How a song would be made, without making or counting it: the description the model will hear, which of the five parts play, the length, tempo, key, loop and chord chart. Takes the same fields as `create_song`, plus `chords`, a `picture` and a `reference` track. Returns a `plan_id` (kept an hour) |
-| `create_song` | Make a song from words, or a sound effect from a sound with no music in it. Optional: `duration` in seconds (2 to 120), `loop`, `bpm` (40 to 200), `key` (like `"F# minor"`), `variations` (two versions count as one song), `seed`, `like` (one of your songs, for the next theme in its tempo and key), `image_url` (a picture to make music for), or a `plan_id` from `plan_song`. Returns it queued; it takes about a minute |
+| `create_song` | Make a song from words, or a sound effect from a sound with no music in it. Optional: `duration` in seconds (2 to 120), `loop`, `bpm` (40 to 200), `key` (like `"F# minor"`), `variations` (1 or 2; each version counts as a song), `seed`, `like` (one of your songs, for the next theme in its tempo and key), `image_url` (a picture to make music for), a `plan_id` from `plan_song`, or your own `cue` sheet with `duration` (the music in words and each sound with the second it lands on, like a door slam at 1.9: up to 12 sounds, made and put together in one call). Returns it queued; it takes about a minute |
 | `score_video` | Make the sound for a video up to a minute long and 200 MB: `music`, `sound_effects` or `both`, timed to what happens on screen. Pass a link (`video_url`) or, in ChatGPT, the attached file. Returns the video with its sound as an MP4, and the audio |
 | `upload_video` | For clients that send a file from your computer: a place to put the video first, then `score_video` with its key |
 | `get_song` | Where a song stands, and once it's done, each version's MP3 and WAV links and its five stems as FLAC |
@@ -91,13 +91,15 @@ Claude Code, Cursor or VS Code there's no player: the agent downloads the files 
 - "Soft piano for a podcast intro, 20 seconds." Then: "Make the keys again, warmer."
 - "Score this trailer with music and sound effects: https://example.com/trailer.mp4"
 - "Footsteps on wet stone, then a heavy door closing."
+- "A 20-second trap sting: a heavy door slam at 1.9 seconds, footsteps on gravel from 4 to 9."
 - "Plan a lo-fi study loop first and show me what it'll play before you make it."
 
 ## Pricing
 
 Signed in to Daydream, an account gets 5 free songs its first week, then 2 every week, through the MCP server, the
 [generator](https://gen.daydream.live) and Studio. After that a song is 5 credits ($0.05) from credit packs that start
-at $3 (60 songs) and never expire, with no subscription. A sound effect costs the same as a song. Scoring a video is 30
+at $3 (60 songs) and never expire, with no subscription. A second version counts as a second song. A sound effect costs the same as a song. A cue sheet counts as 2 songs
+with sounds, however many, and 1 without. Scoring a video is 30
 credits for music or sound effects, 35 for both, and an account's first video is free. The
 [HTTP API](https://gen.daydream.live/docs) draws on the same credits. See [pricing](https://daydream.live/pricing), in
 US dollars.
