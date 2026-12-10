@@ -75,7 +75,7 @@ A key can do anything on its account. Keep it in your environment, not in a file
 | `create_song` | Make a song from words, or a sound effect from a sound with no music in it. Optional: `duration` in seconds (2 to 120), `loop`, `bpm` (40 to 200), `key` (like `"F# minor"`), `variations` (1 or 2; each version counts as a song), `seed`, `like` (one of your songs, for the next theme in its tempo and key), `image_url` (a picture to make music for), a `plan_id` from `plan_song`, or your own `cue` sheet with `duration` (the music in words and each sound with the second it lands on, like a door slam at 1.9: up to 12 sounds, made and put together in one call). Returns it queued; it takes about a minute |
 | `score_video` | Make the sound for a video up to a minute long and 200 MB: `music`, `sound_effects` or `both`, timed to what happens on screen. Pass a link (`video_url`) or, in ChatGPT, the attached file. Returns the video with its sound as an MP4, and the audio |
 | `upload_video` | For clients that send a file from your computer: a place to put the video first, then `score_video` with its key |
-| `get_song` | Where a song stands, and once it's done, each version's MP3 and WAV links and its five stems as FLAC |
+| `get_song` | Where a song stands, and once it's done, each version's MP3 and WAV links and its five stems as FLAC; for a cue sheet song, its sounds too, each as a WAV and together as one FLAC (`sounds_url`) |
 | `redo_stem` | Make one stem of a finished song again (new drums, say) with the other four exactly as they are. Counts as one song |
 | `undo_stem` | Put back the part from before the last `redo_stem`. Costs nothing |
 | `list_songs` | Your songs, newest first |
