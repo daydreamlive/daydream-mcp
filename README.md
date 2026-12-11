@@ -14,6 +14,10 @@ Music and sound for whatever your agent is making, in the chat:
   seen, or both, timed to its cuts, with the video back as an MP4.
 - **A plan first:** see what a song will be (the description the model hears, which parts play, length, tempo, key,
   chords) before anything is made or counted.
+- **A game character's audio:** describe one character (and add a picture or sprite sheet) and get its kit: a theme as
+  calm, alert and combat loops on one chord chart, three takes of a sound for each animation, grunts and cries in one
+  voice (never words), and spawn, victory and defeat stings, all sounding like one character in one world, with
+  `daydream-audio.json` naming the animation of every file.
 
 Royalty-free for commercial games, videos, streams and apps, on every account.
 
@@ -80,9 +84,13 @@ A key can do anything on its account. Keep it in your environment, not in a file
 | `undo_stem` | Put back the part from before the last `redo_stem`. Costs nothing |
 | `list_songs` | Your songs, newest first |
 | `get_songs_left` | Songs made and left, and when the free count starts again |
+| `create_kit` | Make a game character's audio from a description: a theme as three loops (calm, alert, combat: the same tempo, key, bars, chords and instruments, so a game can fade between them on the bar), 3 takes of a sound for each animation slot (footstep, attack, hit, death…), non-speech vocal sounds in one voice, and spawn, victory and defeat stings. Optional: `style`, `preset` (`humanoid`, `creature`, `small_creature`, `mech`), your project's own `slots` with their animation names and lengths, `takes` (1 to 4), `theme`, `theme_bars`, `stings`, `key`, `bpm`, `seed`, `like` (a kit of yours, for the next character in the same game) and a `picture` (a sprite sheet works). Takes a few minutes. Signed in only, and not in ChatGPT |
+| `get_kit` | Where a kit stands; once it's done, every file with the path to save it at (`theme/combat.wav`, `sounds/footstep_1.wav`, `stings/victory.wav`) and its link, and `daydream-audio.json`, which maps each file to its slot, animation and event, with the theme's loop points |
+| `redo_kit_part` | Make one part of a finished kit again: `theme_calm`, `theme_alert`, `theme_combat`, `stings`, or one slot (with new `words` if you like). Counts as one song |
 
 In Claude and ChatGPT the song plays in the chat with its stems. Grok answers with links to the mix and stems. In
-Claude Code, Cursor or VS Code there's no player: the agent downloads the files you ask for into your project.
+Claude Code, Cursor or VS Code there's no player: the agent downloads the files you ask for into your project. The kit
+tools are listed once you're signed in, in every client but ChatGPT.
 
 ### Try asking
 
@@ -91,6 +99,7 @@ Claude Code, Cursor or VS Code there's no player: the agent downloads the files 
 - "Soft piano for a podcast intro, 20 seconds." Then: "Make the keys again, warmer."
 - "Score this trailer with music and sound effects: https://example.com/trailer.mp4"
 - "Footsteps on wet stone, then a heavy door closing."
+- "Make every sound for the goblin rogue in my Godot project, a small raspy goblin with a dagger in a cozy pixel-art RPG, and save the kit under `assets/audio/goblin`."
 - "A 20-second trap sting: a heavy door slam at 1.9 seconds, footsteps on gravel from 4 to 9."
 - "Plan a lo-fi study loop first and show me what it'll play before you make it."
 
@@ -114,7 +123,10 @@ Signed in to Daydream, an account gets 5 free songs its first week, then 2 every
 [generator](https://gen.daydream.live) and Studio. After that a song is 5 credits ($0.05) from credit packs that start
 at $3 (60 songs) and never expire, with no subscription. A second version counts as a second song. A sound effect costs the same as a song. A cue sheet counts as 2 songs
 with sounds, however many, and 1 without. Scoring a video is 30
-credits for music or sound effects, 35 for both, and an account's first video is free. The
+credits for music or sound effects, 35 for both, and an account's first video is free. A character kit counts as 3
+songs for its theme, 1 for its stings and 1 for every 8 sounds: a default kit is 7 (35 credits), what doesn't render is
+given back, and redoing one part is one song. Kits take a Daydream account and a credit pack: free songs don't cover
+one. The
 [HTTP API](https://gen.daydream.live/docs) draws on the same credits. See [pricing](https://daydream.live/pricing), in
 US dollars.
 
