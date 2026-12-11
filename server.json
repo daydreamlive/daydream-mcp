@@ -3,7 +3,7 @@
   "name": "live.daydream.gen/music",
   "title": "Daydream",
   "description": "Instrumental songs with five stems, from words, chords, a picture or a track. Scores videos too.",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "websiteUrl": "https://gen.daydream.live/docs#mcp",
   "repository": {
     "url": "https://github.com/daydreamlive/daydream-mcp",
@@ -17,7 +17,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional: Bearer and a Daydream API key (app.daydream.live/dashboard/api-keys). Without it, the client signs in with OAuth.",
+          "description": "Optional: Bearer and a Daydream API key (labs.daydream.live/account/#api-keys). Without it, the client signs in with OAuth.",
           "isRequired": false,
           "isSecret": true
         }

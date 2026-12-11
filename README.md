@@ -51,7 +51,7 @@ The first time a tool runs, your client asks you to sign in to Daydream (or make
 
 ### With an API key instead
 
-Where a client can't do OAuth, make a key on your [Daydream dashboard](https://app.daydream.live/dashboard/api-keys)
+Where a client can't do OAuth, make a key on your [Daydream account page](https://labs.daydream.live/account/#api-keys)
 and send it as a header. In Cursor, for example:
 
 ```json

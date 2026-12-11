@@ -32,7 +32,7 @@ Add this to `cline_mcp_settings.json`:
 
 ## If the client can't do OAuth
 
-Ask the user to make an API key at https://app.daydream.live/dashboard/api-keys (it is shown once), and send it as a
+Ask the user to make an API key at https://labs.daydream.live/account/#api-keys (it is shown once), and send it as a
 header:
 
 ```json
