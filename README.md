@@ -125,7 +125,8 @@ at $3 (60 songs) and never expire, with no subscription. A second version counts
 with sounds, however many, and 1 without. Scoring a video is 30
 credits for music or sound effects, 35 for both, and an account's first video is free. A character kit counts as 3
 songs for its theme, 1 for its stings and 1 for every 8 sounds: a default kit is 7 (35 credits), what doesn't render is
-given back, and redoing one part is one song. Kits take a Daydream account. The
+given back, and redoing one part is one song. Kits take a Daydream account and a credit pack: free songs don't cover
+one. The
 [HTTP API](https://gen.daydream.live/docs) draws on the same credits. See [pricing](https://daydream.live/pricing), in
 US dollars.
 
